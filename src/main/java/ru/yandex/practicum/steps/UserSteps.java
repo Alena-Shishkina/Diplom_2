@@ -24,6 +24,7 @@ public class UserSteps {
     @Step("Логин пользователя")
     public ValidatableResponse loginUser(User credentials) {
         return given()
+                .contentType(ContentType.JSON)
                 .body(credentials)
                 .when()
                 .post(POST_LOGIN)
@@ -56,7 +57,7 @@ public class UserSteps {
     protected static RequestSpecification getSpec(String bearerAndToken) {
         return new RequestSpecBuilder()
                 .setContentType(ContentType.JSON)
-                .addHeader("authorization", bearerAndToken)
+                .addHeader("Authorization", bearerAndToken)
                 .setBaseUri(HOST)
                 .build();
     }
