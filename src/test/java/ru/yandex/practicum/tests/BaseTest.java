@@ -10,7 +10,7 @@ import ru.yandex.practicum.config.RestConfig;
 public class BaseTest {
 
     @Before
-    public void StartUp(){
+    public void startUp(){
         RestAssured.requestSpecification = new RequestSpecBuilder()
                 .setBaseUri(RestConfig.HOST)
                 .setContentType(ContentType.JSON)

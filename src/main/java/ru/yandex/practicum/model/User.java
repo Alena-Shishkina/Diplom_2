@@ -12,7 +12,6 @@ public class User {
     @JsonProperty("password")
     private String password;
 
-    // поле name необязательно для login (auth), но требуется при регистрации
     @JsonProperty("name")
     private String name;
 

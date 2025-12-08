@@ -39,6 +39,7 @@ public class CreateOrderTests extends BaseTest {
                 .setName(faker.name().firstName() + "_" + unique);
 
         createdAccessToken = null;
+        userSteps.createUser(user).statusCode(SC_OK);
     }
 
     @Test
@@ -50,7 +51,7 @@ public class CreateOrderTests extends BaseTest {
         assertNotNull("Список валидных ингредиентов не должен быть null", validIngredients);
         assertFalse("Список валидных ингредиентов не должен быть пуст", validIngredients.isEmpty());
 
-        userSteps.createUser(user).statusCode(SC_OK);
+
         ValidatableResponse loginResponse = userSteps.loginUser(new User().setEmail(user.getEmail()).setPassword(user.getPassword()));
         String token = userSteps.extractAccessToken(loginResponse);
         assertNotNull("Токен после логина должен быть получен", token);
@@ -86,7 +87,7 @@ public class CreateOrderTests extends BaseTest {
     @Description("Негативный тест: без выбора ингредиентов нельзя создать заказ")
     public void shouldFailToCreateOrderWithoutIngredients() {
 
-        userSteps.createUser(user).statusCode(SC_OK);
+
         ValidatableResponse loginResponse = userSteps.loginUser(new User().setEmail(user.getEmail()).setPassword(user.getPassword()));
         String token = userSteps.extractAccessToken(loginResponse);
         assertNotNull(token);
@@ -106,7 +107,7 @@ public class CreateOrderTests extends BaseTest {
     @DisplayName("Создание заказа с неверным хешем ингредиентов")
     @Description("Негативный тест: с неверным набором ингредиентов нельзя создать заказ")
     public void shouldFailToCreateOrderWithInvalidHash() {
-        userSteps.createUser(user).statusCode(SC_OK);
+
         ValidatableResponse loginResponse = userSteps.loginUser(new User().setEmail(user.getEmail()).setPassword(user.getPassword()));
         String token = userSteps.extractAccessToken(loginResponse);
         assertNotNull(token);
